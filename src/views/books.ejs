@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bookstore - Books</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px}
+    form{display:flex;gap:8px;margin:12px 0 20px}
+    input{flex:1;padding:10px}
+    button{padding:10px 14px;cursor:pointer}
+    .row{padding:8px 0;border-bottom:1px solid #eee}
+    .toplinks{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <h1>Books</h1>
+
+  <div class="toplinks">
+    <a href="/">Home</a>
+    <a href="/books.json">All books</a>
+  </div>
+
+  <!-- Search: GET /books/search?name=... -->
+  <form action="/books/search" method="GET">
+    <input type="text" name="name" value="<%= q %>" placeholder="Search..." />
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Add: POST /books -->
+  <form action="/books" method="POST">
+    <input type="text" name="bookName" placeholder="New book name" required />
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Book List</h2>
+  <% if (!books || books.length === 0) { %>
+    <p>No books found.</p>
+  <% } else { %>
+    <% books.forEach(b => { %>
+      <div class="row"><%= b.bookNo %>. <%= b.bookName %></div>
+    <% }) %>
+  <% } %>
+</body>
+</html>
